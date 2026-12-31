@@ -60,7 +60,7 @@ function SignInTitle() {
 // Better Auth redirects back with ?error=<code> when the Keycloak callback fails
 function getOAuthErrorMessage(code: string | string[]) {
   return code === "account_not_linked"
-    ? "An account with this email already exists. Sign in with your password instead."
+    ? "An account with this email already exists and is not linked to Keycloak. Contact your administrator."
     : "Keycloak could not sign you in. Try again.";
 }
 
@@ -68,14 +68,7 @@ function SignInSkeleton() {
   return (
     <>
       <SignInTitle />
-      <Stack gap="md" aria-busy="true">
-        {["email", "password"].map((field) => (
-          <Stack key={field} gap={6}>
-            <Skeleton h={14} w={120} />
-            <Skeleton h={36} />
-          </Stack>
-        ))}
-      </Stack>
+      <Skeleton h={36} aria-busy="true" />
     </>
   );
 }
