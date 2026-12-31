@@ -23,6 +23,7 @@
     "@aws-sdk/client-s3": "^3.1198.0",
     "@aws-sdk/s3-request-presigner": "^3.1198.0",
     "@mantine/charts": "10.0.0-alpha.1",
+    "@mantine/colors-generator": "10.0.0-alpha.1",
     "@mantine/core": "10.0.0-alpha.1",
     "@mantine/data-grid": "10.0.0-alpha.1",
     "@mantine/dates": "10.0.0-alpha.1",

@@ -37,6 +37,10 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
+## UI and design
+
+Before you create, change or review anything users see (pages, components, styles, icons, UI text), read `docs/ui-ux-guidelines.md` and follow it.
+
 ## Agent skills
 
 ### Issue tracker

@@ -13,13 +13,11 @@ import { DatesProvider } from "@mantine/dates";
 import { ModalsProvider } from "@mantine/modals";
 import { Notifications } from "@mantine/notifications";
 import type { ReactNode } from "react";
+import { theme } from "@/src/lib/theme";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <MantineProvider
-      defaultColorScheme="auto"
-      theme={{ fontFamily: "var(--font-geist-sans), sans-serif" }}
-    >
+    <MantineProvider forceColorScheme="light" theme={theme}>
       <DatesProvider settings={{ locale: "de" }}>
         <ModalsProvider>{children}</ModalsProvider>
       </DatesProvider>

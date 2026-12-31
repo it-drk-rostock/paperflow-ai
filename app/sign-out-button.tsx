@@ -15,10 +15,11 @@ export function SignOutButton() {
       // Keycloak users are redirected to end their Keycloak session as well, then back to "/"
       const { data, error } = await authClient.signOut({ callbackURL: "/" });
       if (error) {
+        console.error("Sign-out failed", error);
         notifications.show({
           color: "red",
-          title: "Could not sign out",
-          message: error.message || "Try again.",
+          title: "Abmeldung fehlgeschlagen",
+          message: "Versuchen Sie es erneut.",
         });
         return;
       }
@@ -29,7 +30,7 @@ export function SignOutButton() {
 
   return (
     <Button variant="default" onClick={signOut} loading={isPending}>
-      Sign out
+      Abmelden
     </Button>
   );
 }

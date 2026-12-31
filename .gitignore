@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# branding assets of this installation
+/public/branding/
 
 # vercel
 .vercel

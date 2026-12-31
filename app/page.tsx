@@ -3,20 +3,28 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import { auth } from "@/src/lib/auth";
+import { branding } from "@/src/lib/branding";
+import { AppLogo } from "./app-logo";
+import { Copyright } from "./copyright";
 import { SignInForm } from "./sign-in-form";
 import { SignOutButton } from "./sign-out-button";
 
 export const metadata: Metadata = {
-  title: "Sign in",
+  // The title template of the root layout does not apply to a page next to it
+  title: `Anmelden | ${branding.appName}`,
 };
 
 export default function SignInPage({ searchParams }: PageProps<"/">) {
   return (
-    <Stack component="main" w="100%" maw={400} m="auto" p="md" gap="lg">
-      <Suspense fallback={<SignInSkeleton />}>
-        <SignIn searchParams={searchParams} />
-      </Suspense>
-    </Stack>
+    <>
+      <Stack component="main" w="100%" maw={400} m="auto" p="md" gap="lg">
+        <AppLogo />
+        <Suspense fallback={<SignInSkeleton />}>
+          <SignIn searchParams={searchParams} />
+        </Suspense>
+      </Stack>
+      <Copyright />
+    </>
   );
 }
 
@@ -27,7 +35,7 @@ async function SignIn({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
     return (
       <>
         <Title order={1} size="h2" c="var(--mantine-color-bright)">
-          You are signed in
+          Sie sind angemeldet
         </Title>
         <Text size="sm">
           {session.user.name} ({session.user.email})
@@ -52,7 +60,7 @@ async function SignIn({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 function SignInTitle() {
   return (
     <Title order={1} size="h2" c="var(--mantine-color-bright)">
-      Sign in
+      Anmelden
     </Title>
   );
 }
@@ -60,8 +68,8 @@ function SignInTitle() {
 // Better Auth redirects back with ?error=<code> when the Keycloak callback fails
 function getOAuthErrorMessage(code: string | string[]) {
   return code === "account_not_linked"
-    ? "An account with this email already exists and is not linked to Keycloak. Contact your administrator."
-    : "Keycloak could not sign you in. Try again.";
+    ? "Ein Konto mit dieser E-Mail-Adresse besteht bereits und ist nicht mit Keycloak verknüpft. Wenden Sie sich an Ihre Administration."
+    : "Die Anmeldung über Keycloak ist fehlgeschlagen. Versuchen Sie es erneut.";
 }
 
 function SignInSkeleton() {

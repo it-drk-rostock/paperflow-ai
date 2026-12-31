@@ -17,19 +17,20 @@ export function SignInForm({ oauthError }: { oauthError?: string }) {
         errorCallbackURL: "/",
       });
       if (error) {
-        setError(error.message || "Could not reach Keycloak. Try again.");
+        console.error("Keycloak sign-in failed", error);
+        setError("Keycloak ist nicht erreichbar. Versuchen Sie es erneut.");
       }
     });
 
   return (
     <Stack gap="md">
       {error && (
-        <Alert color="red" title="Sign-in failed">
+        <Alert color="red" title="Anmeldung fehlgeschlagen">
           {error}
         </Alert>
       )}
       <Button fullWidth onClick={signInWithKeycloak} loading={isRedirecting}>
-        Continue with Keycloak
+        Mit Keycloak anmelden
       </Button>
     </Stack>
   );
